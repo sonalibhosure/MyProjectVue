@@ -1,0 +1,129 @@
+@use './_variables' as *;
+@use 'sass:color';
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  color: $text;
+  background: $bg;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background .2s ease, border-color .2s ease;
+ border-color: color.adjust($border, $lightness: -5%, $space: hsl);
+}
+
+.icon-btn {
+  @extend .button;
+  padding: 6px 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: $chip;
+  border: 1px solid $border;
+  color: $text-muted;
+}
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid $border;
+  background: $surface;
+  outline: none;
+  &:focus { border-color: $primary-600; box-shadow: 0 0 0 3px rgba(63,140,255,0.15); }
+}
+
+.row { display: flex; gap: 12px; }
+.hstack { display: flex; align-items: center; gap: 12px; }
+.vstack { display: flex; flex-direction: column; gap: 12px; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+  background: #f1f4fa;
+  border-top: 1px solid $border;
+  border-bottom: 1px solid $border;
+  .tab {
+    padding: 12px 14px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    color: $text-muted;
+    &.active {
+      color: $text;
+      background: $surface;
+      border: 1px solid $border;
+      border-bottom: 2px solid $primary-600;
+      border-radius: 10px 10px 0 0;
+    }
+  }
+}
+
+.sidebar {
+  width: 72px;
+  background: $nav;
+  color: #cdd7f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  gap: 10px;
+}
+.sidebar .item {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.sidebar .item.active, .sidebar .item:hover { background: $nav-active; color: #fff; }
+
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: $surface;
+  border-bottom: 1px solid $border;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 48px;
+}
+
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
